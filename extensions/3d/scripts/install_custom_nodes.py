@@ -147,6 +147,18 @@ def main() -> int:
                 ).returncode
                 if code != 0:
                     print("[WARN] nvdiffrast install failed; ComfyUI-3D-Pack nodes may not load.", file=sys.stderr)
+            probe = subprocess.run([sys.executable, "-c", "import torch_scatter"], capture_output=True, text=True)
+            if probe.returncode != 0:
+                print("Installing torch_scatter for ComfyUI-3D-Pack...", flush=True)
+                code = subprocess.run(
+                    [sys.executable, "-m", "pip", "install", "torch_scatter", "-f", "https://data.pyg.org/whl/torch-2.11.0+cu130.html"],
+                ).returncode
+                if code != 0:
+                    code = subprocess.run(
+                        [sys.executable, "-m", "pip", "install", "--no-build-isolation", "git+https://github.com/rusty1s/pytorch_scatter.git"],
+                    ).returncode
+                if code != 0:
+                    print("[WARN] torch_scatter install failed; ComfyUI-3D-Pack nodes may not load.", file=sys.stderr)
     print("v1.1 custom nodes are ready. Restart ComfyUI before running the workflows.")
     return 0
 
