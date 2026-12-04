@@ -40,15 +40,19 @@ REQUIRED_NODES = {
         "ImagePreprocessor",
         "BiRefNet",
     ],
+    # v1.2 light route: white-mesh texture projection runs in Blender
+    # (scripts/blender_project_texture.py), so ComfyUI only needs the
+    # MV-Adapter draft nodes here.
     "white-mesh-texture": [
-        "[Comfy3D] Load MVAdapter IG2MV Pipeline",
-        "[Comfy3D] MVAdapter IG2MV",
-        "[Comfy3D] Load MVAdapter Texture Pipeline",
-        "[Comfy3D] MVAdapter Texture Projection",
+        "LdmPipelineLoader",
+        "DiffusersMVModelMakeup",
+        "DiffusersMVSampler",
+        "ImagePreprocessor",
+        "BiRefNet",
     ],
 }
 REQUIRED_NODES["effect-to-3d"] = sorted(
-    set(REQUIRED_NODES["pixal-multiview"] + REQUIRED_NODES["effect-mv-draft"] + REQUIRED_NODES["white-mesh-texture"])
+    set(REQUIRED_NODES["pixal-multiview"] + REQUIRED_NODES["effect-mv-draft"])
 )
 REQUIRED_NODES["all"] = sorted({node for nodes in REQUIRED_NODES.values() for node in nodes})
 
