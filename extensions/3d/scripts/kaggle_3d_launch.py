@@ -127,6 +127,19 @@ def run_tunnel(cloudflared: Path) -> None:
 def main() -> int:
     ensure_comfy()
     install_extension_and_models()
+    if os.environ.get("EXPORT_CACHE") == "1":
+        run(
+            [
+                sys.executable,
+                str(EXT_DIR / "scripts/export_kaggle_cache.py"),
+                "--comfy-dir",
+                str(COMFY_DIR),
+                "--profile",
+                PROFILE,
+            ]
+        )
+        print("Cache export finished. Save this Notebook version, then add its output as data input in later 3D notebooks.", flush=True)
+        return 0
     if comfy_ok():
         print("ComfyUI already running; reusing it.", flush=True)
     else:

@@ -95,7 +95,7 @@ PROFILE=effect-to-3d bash scripts/modelscope_3d_start.sh
 4. Notebook 会准备 ComfyUI、链接或下载模型、运行预检、启动 ComfyUI，并打印临时访问地址。3D 输出会同步备份到 `/kaggle/working/comfyui-3d-output/`。
 5. 打开访问地址，优先运行 `3d_pixal3d_multiview_separate_views_kaggle_t4.json`。如果显存不足，先停掉其它占用显存的任务，再降低工作流里的纹理分辨率；不要把两张 T4 当成一张 32GB 卡。
 
-Kaggle 缓存版：在一次预检通过的 Kaggle 会话里运行 `python scripts/export_kaggle_cache.py --comfy-dir /tmp/ComfyUI --profile effect-to-3d`，会把模型和自定义节点导出到 `/kaggle/working/comfy3d-cache`。保存该 Notebook 版本后，在后续 Notebook 里把它的输出作为数据输入添加；启动器会从 `/kaggle/input` 链接模型并复制缓存的自定义节点，省掉大模型下载和节点克隆。没有缓存时仍会从 Hugging Face 下载，速度取决于 Kaggle 网络。
+Kaggle 缓存版：第一次在 3D 启动 cell 里加 `os.environ["EXPORT_CACHE"] = "1"`，启动器会在预检通过后自动把模型和自定义节点导出到 `/kaggle/working/comfy3d-cache` 并自己结束，不需要手动停 cell。保存该 Notebook 版本后，在后续 Notebook 里把它的输出作为数据输入添加；启动器会从 `/kaggle/input` 链接模型并复制缓存的自定义节点，省掉大模型下载和节点克隆。没有缓存时仍会从 Hugging Face 下载，速度取决于 Kaggle 网络。
 
 ## 观察结果
 
