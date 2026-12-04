@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -54,6 +55,19 @@ def filtered_requirements(requirements: Path) -> Path:
     filtered.write_text("\n".join(kept) + "\n", encoding="utf-8")
     print(f"[WARN] Skipping optional requirements that fail on this Python image: {', '.join(skipped)}")
     return filtered
+
+
+def find_cached_custom_node(dir_name: str) -> Path | None:
+    roots = [Path(p) for p in os.environ.get("CUSTOM_NODE_CACHE_ROOTS", "/kaggle/input").split(os.pathsep) if p]
+    for root in roots:
+        if not root.exists():
+            continue
+        candidates = [root / dir_name, root / "custom_nodes" / dir_name]
+        candidates.extend(root.rglob(dir_name))
+        for candidate in candidates:
+            if candidate.is_dir() and ((candidate / "__init__.py").is_file() or (candidate / "requirements.txt").is_file()):
+                return candidate
+    return None
 
 
 def install_requirements(requirements: Path, pip_index: str, extra_index: str) -> None:
@@ -113,7 +127,12 @@ def main() -> int:
         if target.exists():
             print(f"[OK] custom node already present: {target}")
         else:
-            run(["git", "clone", "--depth", "1", spec["repo"], str(target)])
+            cached = find_cached_custom_node(spec["dir"])
+            if cached:
+                print(f"[OK] custom node copied from cache: {cached}")
+                shutil.copytree(cached, target, ignore=shutil.ignore_patterns(".git", "__pycache__", ".muse_filtered_requirements.txt"))
+            else:
+                run(["git", "clone", "--depth", "1", spec["repo"], str(target)])
         requirements = target / "requirements.txt"
         if requirements.is_file() and not args.skip_requirements:
             install_requirements(requirements, args.pip_index, args.extra_index)
