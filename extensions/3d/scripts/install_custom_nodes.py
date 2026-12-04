@@ -159,6 +159,14 @@ def main() -> int:
                     ).returncode
                 if code != 0:
                     print("[WARN] torch_scatter install failed; ComfyUI-3D-Pack nodes may not load.", file=sys.stderr)
+            probe = subprocess.run([sys.executable, "-c", "import pytorch3d"], capture_output=True, text=True)
+            if probe.returncode != 0:
+                print("Installing pytorch3d for ComfyUI-3D-Pack (builds CUDA extensions; may take minutes)...", flush=True)
+                code = subprocess.run(
+                    [sys.executable, "-m", "pip", "install", "--no-build-isolation", "git+https://github.com/facebookresearch/pytorch3d.git"],
+                ).returncode
+                if code != 0:
+                    print("[WARN] pytorch3d install failed; ComfyUI-3D-Pack nodes may not load.", file=sys.stderr)
     print("v1.1 custom nodes are ready. Restart ComfyUI before running the workflows.")
     return 0
 
