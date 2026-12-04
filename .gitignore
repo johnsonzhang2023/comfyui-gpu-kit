@@ -1,0 +1,9 @@
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+__pycache__/
+output/
+input/
+models/
+ComfyUI/

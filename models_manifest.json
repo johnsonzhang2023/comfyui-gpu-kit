@@ -1,0 +1,1 @@
+{"checkpoint":{"filename":"sd_xl_base_1.0.safetensors","huggingface_url":"https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors","modelscope_model":"AI-ModelScope/stable-diffusion-xl-base-1.0","target_dir":"models/checkpoints"},"workflow":"workflows/comfyui_dexterous_hand_product_demo_sdxl.json"}
