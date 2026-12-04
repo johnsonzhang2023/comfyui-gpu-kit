@@ -130,13 +130,19 @@ def main() -> int:
     if comfy_ok():
         print("ComfyUI already running; reusing it.", flush=True)
     else:
-        subprocess.Popen([sys.executable, "main.py", "--listen", "0.0.0.0", "--port", PORT], cwd=COMFY_DIR)
-        for _ in range(90):
+        proc = subprocess.Popen([sys.executable, "main.py", "--listen", "0.0.0.0", "--port", PORT], cwd=COMFY_DIR)
+        # ComfyUI-3D-Pack imports many modules; first startup can take several minutes.
+        for attempt in range(450):
             if comfy_ok():
                 break
+            if proc.poll() is not None:
+                print(f"ComfyUI exited during startup with code {proc.returncode}; check the Notebook output above.", file=sys.stderr)
+                return 1
+            if attempt and attempt % 30 == 0:
+                print(f"Waiting for ComfyUI startup ({attempt * 2}s elapsed)...", flush=True)
             time.sleep(2)
     if not comfy_ok():
-        print("ComfyUI did not become ready; check the Notebook output above.", file=sys.stderr)
+        print("ComfyUI did not become ready within 15 minutes; check the Notebook output above.", file=sys.stderr)
         return 1
     print(f"ComfyUI local URL: http://127.0.0.1:{PORT}", flush=True)
     print(f"3D outputs will also be copied to {OUTPUT_BACKUP_DIR}", flush=True)
