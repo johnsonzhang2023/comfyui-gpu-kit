@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-import os, shutil, subprocess, sys, time, urllib.request
+import os, shutil, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
 
 REPO_URL=os.environ.get("REPO_URL", "").strip()
 KIT_DIR=Path(os.environ.get("KIT_DIR", "/kaggle/working/comfyui-gpu-kit"))
 COMFY_DIR=Path(os.environ.get("COMFY_DIR", "/tmp/ComfyUI"))
+OUTPUT_BACKUP_DIR=Path(os.environ.get("OUTPUT_BACKUP_DIR", "/kaggle/working/comfyui-output"))
 PORT=os.environ.get("PORT", "8188")
 HF_URL="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors"
 
@@ -64,6 +65,31 @@ def ensure_cloudflared():
     exe.chmod(0o755)
     return exe
 
+def backup_outputs():
+    src=COMFY_DIR/"output"
+    while True:
+        try:
+            OUTPUT_BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+            if src.exists():
+                for p in src.rglob("*"):
+                    if p.is_file():
+                        dst=OUTPUT_BACKUP_DIR/p.relative_to(src)
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        if not dst.exists() or dst.stat().st_size != p.stat().st_size:
+                            shutil.copy2(p, dst)
+        except Exception as e:
+            print(f"Output backup warning: {e}", flush=True)
+        time.sleep(30)
+
+def run_tunnel(cloudflared):
+    for attempt in range(1, 6):
+        print(f"Starting temporary tunnel (attempt {attempt}/5). Copy the trycloudflare.com URL into your browser.", flush=True)
+        result=subprocess.run([str(cloudflared), "tunnel", "--url", f"http://127.0.0.1:{PORT}"], check=False)
+        print(f"cloudflared exited with code {result.returncode}.", flush=True)
+        if attempt < 5:
+            print("Waiting 60 seconds before retrying the tunnel...", flush=True)
+            time.sleep(60)
+
 def main():
     ensure_kit()
     ensure_comfy()
@@ -77,9 +103,10 @@ def main():
         except Exception:
             time.sleep(2)
     print(f"ComfyUI local URL: http://127.0.0.1:{PORT}", flush=True)
+    threading.Thread(target=backup_outputs, daemon=True).start()
+    print(f"Outputs will also be copied to {OUTPUT_BACKUP_DIR}", flush=True)
     cloudflared=ensure_cloudflared()
-    print("Starting temporary tunnel. Copy the trycloudflare.com URL into your browser.", flush=True)
-    subprocess.run([str(cloudflared), "tunnel", "--url", f"http://127.0.0.1:{PORT}"], check=False)
+    run_tunnel(cloudflared)
 
 if __name__ == "__main__":
     main()
