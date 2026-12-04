@@ -1,0 +1,89 @@
+# ComfyUI 3D 扩展包 v1.0
+
+这个扩展包给现有 ComfyUI 云 GPU 套件增加原生 3D 生成：Pixal3D 多视图、Pixal3D/TRELLIS.2 单图、Hunyuan3D-2mv 多视图几何、Hunyuan3D 2.1 单图几何。工作流基于 ComfyUI 官方模板改编，模型文件不放进压缩包，首次运行时按清单下载或从 Kaggle Dataset 链接。
+
+## 先选路线
+
+| 路线 | 适合场景 | 模型下载量（约） | 输出 |
+|---|---|---:|---|
+| `pixal-multiview`（默认推荐） | 已有正面、左侧、背面、右侧四张一致视图，先验几何再看贴图 | 8.7GB | 带 PBR 的 GLB |
+| `pixal-single` | 只有一张正面图；工作流内可切换 Pixal3D / TRELLIS.2 | 14.6GB | 带 PBR 的 GLB |
+| `hunyuan-multiview` | 四视图白模对照，适合打印前几何检查 | 4.9GB | 无贴图 GLB |
+| `hunyuan21-single` | 单图白模快速对照 | 7.4GB | 无贴图 GLB |
+| `all` | 全部模型都备齐 | 约 30GB | 全部工作流 |
+
+Kaggle 优先用文件名带 `kaggle_t4` 的工作流：纹理分辨率 2048、上采样 1024、减面目标 200000。魔搭 A10 可先用不带后缀的官方参数版。两条路线都先跑一张/一组测试输入，确认节点、模型和显存稳定后再提高参数。
+
+## 输入图准备
+
+工作流默认读取这些文件名：
+
+- `input_3d_front.png`
+- `input_3d_left.png`
+- `input_3d_back.png`
+- `input_3d_right.png`
+
+可用脚本把自己的四张图复制并等比补边到 1024×1024，不裁切主体：
+
+```bash
+python scripts/prepare_3d_inputs.py \
+  --comfy-dir /mnt/workspace/ComfyUI \
+  --front /path/front.png \
+  --left /path/left.png \
+  --back /path/back.png \
+  --right /path/right.png
+```
+
+视图要按角色实际朝向对应：正面、左侧、背面、右侧不要只看文件名，要看画面里角色朝向。输入图先清洗摆正；白模脚步、基线或对称性错了，后面的贴图救不回几何。
+
+## 路线 A：魔搭 CPU 准备 + 魔搭 GPU
+
+1. 启动魔搭 CPU 环境，把 `comfyui-3d-extension` 上传到 `/mnt/workspace/`。
+2. 在 CPU 环境运行：
+
+```bash
+cd /mnt/workspace/comfyui-3d-extension
+PROFILE=pixal-multiview bash scripts/modelscope_3d_setup.sh
+```
+
+CPU 环境里 CUDA 显示 WARN 是正常的；模型、工作流和节点类应为 OK。魔搭 GPU 免费额度是总额，准备阶段不要开 GPU。
+
+3. 关闭 CPU 环境，启动 GPU 环境。
+4. 在 GPU 环境运行：
+
+```bash
+cd /mnt/workspace/comfyui-3d-extension
+PROFILE=pixal-multiview bash scripts/modelscope_3d_start.sh
+```
+
+5. 打开脚本输出的临时访问地址，进入 ComfyUI，选择 `3d_pixal3d_multiview_separate_views.json`，在四个 LoadImage 节点分别放入正面、左侧、背面、右侧图，运行。
+6. 结果在 `/mnt/workspace/ComfyUI/output/3d/ComfyUI/`。先看 Preview3DAdvanced 里的正面、侧面、背面和脚底，再决定是否提高参数重跑。
+
+## 路线 B：Kaggle GPU
+
+1. 在 Kaggle 新建 Notebook，Settings 选择 GPU T4 x2，打开 Internet。
+2. 把 `comfyui-3d-extension` 文件夹上传到 `/kaggle/working/`；或先把扩展推到 GitHub，再在 Notebook 里填写 `REPO_URL`。
+3. 打开 `notebooks/kaggle_comfyui_3d_launcher.ipynb`，确认 `PROFILE = "pixal-multiview"`，从上到下运行。
+4. Notebook 会准备 ComfyUI、链接或下载模型、运行预检、启动 ComfyUI，并打印临时访问地址。3D 输出会同步备份到 `/kaggle/working/comfyui-3d-output/`。
+5. 打开访问地址，优先运行 `3d_pixal3d_multiview_separate_views_kaggle_t4.json`。如果显存不足，先停掉其它占用显存的任务，再降低工作流里的纹理分辨率；不要把两张 T4 当成一张 32GB 卡。
+
+Kaggle 模型复用：把清单里的模型文件做成私有 Kaggle Dataset 并挂到 Notebook，下载脚本会先在 `/kaggle/input` 按文件名查找并链接。没有 Dataset 时会从 Hugging Face 下载，速度取决于 Kaggle 网络。
+
+## 观察结果
+
+- 预检脚本输出 `Ready for 3D generation.` 才算准备完成；有 FAIL 时先修 FAIL，不要直接开跑。
+- Pixal3D/TRELLIS.2 的 GLB 在 `ComfyUI/output/3d/ComfyUI/`；Hunyuan3D 的 GLB 在 `ComfyUI/output/mesh/` 或工作流 Save 节点显示的目录。
+- 第一轮验收只看几何：双脚是否共面、侧面腿是否垂直、鞋底是否水平、背面是否完整、耳罩/天线等小结构有没有假穿透。几何不过关时先换输入图或换几何路线，不要用贴图掩盖。
+- 打印前在 Blender 里查非流形边、水密性和自交；TRELLIS.2/Pixal3D 能输出非流形或开放面，打印前需要修复与重拓扑评估。
+
+## 常见问题
+
+- 节点缺失：ComfyUI 版本太旧或启动时节点导入失败。更新 ComfyUI 后重启，再跑 `scripts/preflight_3d.py --require-gpu`。
+- 模型找不到：确认文件在清单写的 `models/...` 子目录里，文件名不要改。重新运行下载脚本可补齐缺失文件。
+- Kaggle 下载慢：把模型做成 Kaggle Dataset 挂载；脚本会优先链接 Dataset 里的同名文件。
+- 魔搭 pip 安装失败：脚本已带阿里云主源和清华备用源；仍失败时看报错包名，单独用清华源补装后重跑 setup。
+- 显存不足：Kaggle 先用 `kaggle_t4` 工作流；仍不足时把 Texture Resolution 降到 1024，并确认没有同时运行 SDXL 等其它工作流。
+
+## 许可证提示
+
+Pixal3D 与 TRELLIS.2 按 MIT 路线使用；Hunyuan3D 使用腾讯混元社区许可，欧盟、英国、韩国不在授权区，高 MAU 使用需要另行授权。产品化商用前按目标市场复核模型许可和平台条款。临时隧道地址不要公开分享。
