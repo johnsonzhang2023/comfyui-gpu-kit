@@ -142,10 +142,9 @@ def main() -> int:
             probe = subprocess.run([sys.executable, "-c", "import nvdiffrast"], capture_output=True, text=True)
             if probe.returncode != 0:
                 print("Installing nvdiffrast for ComfyUI-3D-Pack (builds a CUDA extension; may take minutes)...", flush=True)
-                code = run(
+                code = subprocess.run(
                     [sys.executable, "-m", "pip", "install", "--no-build-isolation", "git+https://github.com/NVlabs/nvdiffrast.git"],
-                    check=False,
-                )
+                ).returncode
                 if code != 0:
                     print("[WARN] nvdiffrast install failed; ComfyUI-3D-Pack nodes may not load.", file=sys.stderr)
     print("v1.1 custom nodes are ready. Restart ComfyUI before running the workflows.")
