@@ -62,28 +62,30 @@ python scripts/prepare_3d_inputs.py \
 
 视图要按角色实际朝向对应：正面、左侧、背面、右侧不要只看文件名，要看画面里角色朝向。输入图先清洗摆正；白模脚步、基线或对称性错了，后面的贴图救不回几何。
 
-## 路线 A：魔搭 CPU 准备 + 魔搭 GPU
+## 路线 A：魔搭预置版（CPU 准备 + GPU 启动）
 
-1. 启动魔搭 CPU 环境，把 `comfyui-3d-extension` 上传到 `/mnt/workspace/`。
-2. 在 CPU 环境运行：
+预置版把 ComfyUI、3D 节点、Python 依赖和模型都放在持久化的 `/mnt/workspace`，GPU 环境只做预检、启动和隧道，不再重复克隆、装包和下载模型。
+
+1. 启动魔搭 CPU 环境，把仓库放到 `/mnt/workspace/comfyui-gpu-kit`，或把 `comfyui-3d-extension` 上传到 `/mnt/workspace/`。
+2. 在 CPU 环境运行一次预置：
 
 ```bash
-cd /mnt/workspace/comfyui-3d-extension
-PROFILE=pixal-multiview bash scripts/modelscope_3d_setup.sh
+cd /mnt/workspace/comfyui-gpu-kit/extensions/3d
+PROFILE=effect-to-3d bash scripts/modelscope_3d_setup.sh
 ```
 
-CPU 环境里 CUDA 显示 WARN 是正常的；模型、工作流和节点类应为 OK。魔搭 GPU 免费额度是总额，准备阶段不要开 GPU。
+CPU 环境里 CUDA 显示 WARN 是正常的；模型、工作流和节点类应为 OK。魔搭 GPU 免费额度是总额，准备阶段不要开 GPU。预置完成后会写入 `/mnt/workspace/.comfy3d_preset_ready_effect-to-3d`，重复运行 setup 会先预检并跳过安装；需要重装时加 `FORCE_SETUP=1`。
 
 3. 关闭 CPU 环境，启动 GPU 环境。
 4. 在 GPU 环境运行：
 
 ```bash
-cd /mnt/workspace/comfyui-3d-extension
-PROFILE=pixal-multiview bash scripts/modelscope_3d_start.sh
+cd /mnt/workspace/comfyui-gpu-kit/extensions/3d
+PROFILE=effect-to-3d bash scripts/modelscope_3d_start.sh
 ```
 
-5. 打开脚本输出的临时访问地址，进入 ComfyUI，选择 `3d_pixal3d_multiview_separate_views.json`，在四个 LoadImage 节点分别放入正面、左侧、背面、右侧图，运行。
-6. 结果在 `/mnt/workspace/ComfyUI/output/3d/ComfyUI/`。先看 Preview3DAdvanced 里的正面、侧面、背面和脚底，再决定是否提高参数重跑。
+5. 打开脚本输出的临时访问地址，进入 ComfyUI。效果图路线先跑 `3d_effect_to_mv_draft.json`，草稿合格后再跑 `3d_pixal3d_multiview_separate_views.json`；已有四视图时可直接跑后者。
+6. 结果在 `/mnt/workspace/ComfyUI/output/`。先看几何的正面、侧面、背面和脚底，再决定是否提高参数重跑。
 
 ## 路线 B：Kaggle GPU
 
