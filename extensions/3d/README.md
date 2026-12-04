@@ -115,3 +115,12 @@ Kaggle 缓存版：第一次在 3D 启动 cell 里加 `os.environ["EXPORT_CACHE"
 ## 许可证提示
 
 Pixal3D 与 TRELLIS.2 按 MIT 路线使用；Hunyuan3D 使用腾讯混元社区许可，欧盟、英国、韩国不在授权区，高 MAU 使用需要另行授权。产品化商用前按目标市场复核模型许可和平台条款。临时隧道地址不要公开分享。
+
+## v1.2 轻量路线（默认）
+
+默认 profile `effect-to-3d` 不再安装 ComfyUI-3D-Pack（其依赖链包含 nvdiffrast、torch_scatter、pytorch3d 等需编译的包，Kaggle 上耗时且易失败）。轻量路线只用 ComfyUI-MVAdapter 与 ComfyUI 原生 Pixal3D 节点：
+
+1. 效果图 → `3d_effect_to_mv_draft.json` 生成多视图草稿。
+2. 草稿前/左/后/右 → `3d_pixal3d_multiview_separate_views_kaggle_t4.json` 生成带纹理 mesh。
+3. 白模贴图：把草稿视图存为 `front/back/left/right/top/bottom.png`，在 Blender 运行 `scripts/blender_project_texture.py` 投影烘焙到白模 UV，导出带纹理 GLB。
+4. 最终正交多视图用 `scripts/blender_mesh_to_ortho_views.py` 从同一 mesh 渲染。

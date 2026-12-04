@@ -168,8 +168,7 @@
   "profiles": {
     "all": {
       "custom_nodes": [
-        "comfyui-mvadapter",
-        "comfyui-3d-pack"
+        "comfyui-mvadapter"
       ],
       "description": "All models used by the packaged workflows. Large download; use only when disk and quota allow.",
       "models": [
@@ -194,9 +193,7 @@
         "3d_pixal3d_trellis2_single_image_kaggle_t4.json",
         "3d_hunyuan3d_multiview_geometry.json",
         "3d_hunyuan3d_21_single_geometry.json",
-        "3d_effect_to_mv_draft.json",
-        "3d_white_mesh_mv_from_effect.json",
-        "3d_white_mesh_texture_from_effect.json"
+        "3d_effect_to_mv_draft.json"
       ]
     },
     "effect-mv-draft": {
@@ -215,10 +212,9 @@
     },
     "effect-to-3d": {
       "custom_nodes": [
-        "comfyui-mvadapter",
-        "comfyui-3d-pack"
+        "comfyui-mvadapter"
       ],
-      "description": "Full v1.1 route: effect image draft views, Pixal3D multi-view mesh, white-mesh texture projection, and orthographic rendering from the final mesh.",
+      "description": "Light v1.2 route: MV-Adapter draft views plus Pixal3D multi-view mesh. No ComfyUI-3D-Pack; white-mesh texture uses Blender projection script.",
       "models": [
         "sdxl_base",
         "sdxl_vae",
@@ -231,9 +227,7 @@
       "workflows": [
         "3d_effect_to_mv_draft.json",
         "3d_pixal3d_multiview_separate_views.json",
-        "3d_pixal3d_multiview_separate_views_kaggle_t4.json",
-        "3d_white_mesh_mv_from_effect.json",
-        "3d_white_mesh_texture_from_effect.json"
+        "3d_pixal3d_multiview_separate_views_kaggle_t4.json"
       ]
     },
     "hunyuan-multiview": {
@@ -286,19 +280,18 @@
     },
     "white-mesh-texture": {
       "custom_nodes": [
-        "comfyui-3d-pack"
+        "comfyui-mvadapter"
       ],
-      "description": "White mesh plus effect image to mesh-conditioned multi-view grid, then MV-Adapter texture projection to a textured model.",
+      "description": "White mesh texture without ComfyUI-3D-Pack: generate MV-Adapter draft views in ComfyUI, then project them onto the mesh UV with scripts/blender_project_texture.py.",
       "models": [
         "sdxl_base",
         "sdxl_vae",
         "birefnet"
       ],
       "workflows": [
-        "3d_white_mesh_mv_from_effect.json",
-        "3d_white_mesh_texture_from_effect.json"
+        "3d_effect_to_mv_draft.json"
       ]
     }
   },
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
