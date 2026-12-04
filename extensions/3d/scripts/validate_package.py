@@ -61,6 +61,9 @@ def main() -> int:
         for workflow_name in profile["workflows"]:
             if not (EXT_DIR / "workflows" / workflow_name).is_file():
                 errors.append(f"profile {profile_name}: workflow missing {workflow_name}")
+        for node_id in profile.get("custom_nodes") or []:
+            if node_id not in (manifest.get("custom_nodes") or {}):
+                errors.append(f"profile {profile_name}: unknown custom node {node_id}")
 
     for path in sorted((EXT_DIR / "workflows").glob("*.json")):
         try:

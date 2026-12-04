@@ -1,6 +1,6 @@
-# ComfyUI 3D 扩展包 v1.0
+# ComfyUI 3D 扩展包 v1.1
 
-这个扩展包给现有 ComfyUI 云 GPU 套件增加原生 3D 生成：Pixal3D 多视图、Pixal3D/TRELLIS.2 单图、Hunyuan3D-2mv 多视图几何、Hunyuan3D 2.1 单图几何。工作流基于 ComfyUI 官方模板改编，模型文件不放进压缩包，首次运行时按清单下载或从 Kaggle Dataset 链接。
+这个扩展包给现有 ComfyUI 云 GPU 套件增加原生 3D 生成：Pixal3D 多视图、Pixal3D/TRELLIS.2 单图、Hunyuan3D-2mv 多视图几何、Hunyuan3D 2.1 单图几何。v1.1 新增两条高频路线：效果图生成多视图草稿并最终从同一 mesh 渲染正交视图；白模加效果图生成带纹理 3D。模型文件不放进压缩包，首次运行时按清单下载或从 Kaggle Dataset 链接。
 
 ## 先选路线
 
@@ -11,8 +11,34 @@
 | `hunyuan-multiview` | 四视图白模对照，适合打印前几何检查 | 4.9GB | 无贴图 GLB |
 | `hunyuan21-single` | 单图白模快速对照 | 7.4GB | 无贴图 GLB |
 | `all` | 全部模型都备齐 | 约 30GB | 全部工作流 |
+| `effect-mv-draft` | 一张效果图先生成六张多视图草稿 | 约 7.5GB | `output/mv_draft/` 草稿图 |
+| `white-mesh-texture` | 已有白模，把效果图外观回投到白模 | 约 7.5GB | 带纹理模型 |
+| `effect-to-3d` | 效果图草稿、多视图 mesh、白模贴图、正交渲染全链路 | 约 16GB | 草稿图、GLB、正交视图 |
 
 Kaggle 优先用文件名带 `kaggle_t4` 的工作流：纹理分辨率 2048、上采样 1024、减面目标 200000。魔搭 A10 可先用不带后缀的官方参数版。两条路线都先跑一张/一组测试输入，确认节点、模型和显存稳定后再提高参数。
+
+## v1.1 高频路线
+
+准备输入：
+
+```bash
+python scripts/prepare_v11_inputs.py \
+  --comfy-dir /mnt/workspace/ComfyUI \
+  --effect /path/effect.png \
+  --white-mesh /path/white_mesh.glb
+```
+
+效果图生成一致多视图：先运行 `3d_effect_to_mv_draft.json` 得到六张草稿图；选前、左、后、右四张清洗后喂给 Pixal3D 多视图或 Hunyuan3D-2mv 得到 mesh；最后用 Blender 脚本从同一 mesh 渲染正交视图：
+
+```bash
+blender -b --factory-startup -P scripts/blender_mesh_to_ortho_views.py -- \
+  --input /path/model.glb \
+  --output-dir /path/ortho_views \
+  --size 1024 \
+  --sheet
+```
+
+白模贴图回投：先运行 `3d_white_mesh_mv_from_effect.json`，用白模几何和效果图生成多视图与 grid；把 grid 保存为 `ComfyUI/input/mv_grid.png` 后运行 `3d_white_mesh_texture_from_effect.json`。默认纹理尺寸 2048，A10 首轮成功后可改到 4096。
 
 ## 输入图准备
 

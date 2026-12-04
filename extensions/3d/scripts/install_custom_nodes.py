@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Install custom node packs required by v1.1 profiles.
+
+This clones public ComfyUI custom-node repositories into ComfyUI/custom_nodes
+and installs their Python requirements. It is intentionally explicit: native
+v1.0 profiles do not need these packs.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+EXT_DIR = Path(__file__).resolve().parents[1]
+
+
+def run(cmd: list[str], cwd: Path | None = None) -> None:
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, cwd=cwd, check=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Install ComfyUI 3D v1.1 custom nodes")
+    parser.add_argument("--comfy-dir", default=os.environ.get("COMFY_DIR", "/mnt/workspace/ComfyUI"))
+    parser.add_argument("--profile", default=os.environ.get("PROFILE", "pixal-multiview"))
+    parser.add_argument("--manifest", default=str(EXT_DIR / "models_3d_manifest.json"))
+    parser.add_argument("--pip-index", default=os.environ.get("PIP_INDEX", ""))
+    parser.add_argument("--extra-index", default=os.environ.get("PIP_EXTRA_INDEX", ""))
+    parser.add_argument("--skip-requirements", action="store_true")
+    args = parser.parse_args()
+
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    profile = manifest["profiles"].get(args.profile)
+    if profile is None:
+        print(f"Unknown profile {args.profile!r}", file=sys.stderr)
+        return 2
+    custom_node_ids = profile.get("custom_nodes") or []
+    if not custom_node_ids:
+        print(f"Profile {args.profile} needs no v1.1 custom nodes.")
+        return 0
+
+    custom_nodes_dir = Path(args.comfy_dir) / "custom_nodes"
+    custom_nodes_dir.mkdir(parents=True, exist_ok=True)
+    definitions = manifest.get("custom_nodes") or {}
+    for node_id in custom_node_ids:
+        spec = definitions[node_id]
+        target = custom_nodes_dir / spec["dir"]
+        if target.exists():
+            print(f"[OK] custom node already present: {target}")
+        else:
+            run(["git", "clone", "--depth", "1", spec["repo"], str(target)])
+        requirements = target / "requirements.txt"
+        if requirements.is_file() and not args.skip_requirements:
+            cmd = [sys.executable, "-m", "pip", "install", "-r", str(requirements)]
+            if args.pip_index:
+                cmd += ["-i", args.pip_index]
+            if args.extra_index:
+                cmd += ["--extra-index-url", args.extra_index]
+            run(cmd)
+    print("v1.1 custom nodes are ready. Restart ComfyUI before running the workflows.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

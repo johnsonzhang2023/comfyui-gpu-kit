@@ -1,1 +1,304 @@
-{"checked_at":"2026-12-04","models":{"birefnet":{"filename":"birefnet.safetensors","hf_path":"background_removal/birefnet.safetensors","hf_repo":"Comfy-Org/BiRefNet","hf_url":"https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors","min_bytes":400000000,"modelscope_path":"background_removal/birefnet.safetensors","modelscope_repo":"Comfy-Org/BiRefNet","target_dir":"models/background_removal"},"dino_v3_naf":{"filename":"dino_v3_L_naf_fp32.safetensors","hf_path":"clip_vision/dino_v3_L_naf_fp32.safetensors","hf_repo":"Comfy-Org/Pixal3D","hf_url":"https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors","min_bytes":1000000000,"modelscope_path":"clip_vision/dino_v3_L_naf_fp32.safetensors","modelscope_repo":"Comfy-Org/Pixal3D","target_dir":"models/clip_vision"},"hunyuan3d_21":{"bytes":7365943290,"filename":"hunyuan_3d_v2.1.safetensors","hf_path":"hunyuan_3d_v2.1.safetensors","hf_repo":"Comfy-Org/hunyuan3D_2.1_repackaged","hf_url":"https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors","license_note":"Tencent Hunyuan Community License; EU/UK/South Korea are excluded and high-MAU use needs separate authorization.","modelscope_path":"hunyuan_3d_v2.1.safetensors","modelscope_repo":"Comfy-Org/hunyuan3D_2.1_repackaged","target_dir":"models/checkpoints"},"hunyuan3d_2mv":{"filename":"hunyuan3d-dit-v2-mv_fp16.safetensors","hf_path":"split_files/hunyuan3d-dit-v2-mv_fp16.safetensors","hf_repo":"Comfy-Org/hunyuan3D_2.0_repackaged","hf_url":"https://huggingface.co/Comfy-Org/hunyuan3D_2.0_repackaged/resolve/main/split_files/hunyuan3d-dit-v2-mv_fp16.safetensors","license_note":"Tencent Hunyuan Community License; EU/UK/South Korea are excluded and high-MAU use needs separate authorization.","min_bytes":4500000000,"modelscope_path":"split_files/hunyuan3d-dit-v2-mv_fp16.safetensors","modelscope_repo":"Comfy-Org/hunyuan3D_2.0_repackaged","target_dir":"models/checkpoints"},"moge2_vitl":{"filename":"moge_2_vitl_normal_fp16.safetensors","hf_path":"geometry_estimation/moge_2_vitl_normal_fp16.safetensors","hf_repo":"Comfy-Org/MoGe","hf_url":"https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors","min_bytes":600000000,"modelscope_path":"geometry_estimation/moge_2_vitl_normal_fp16.safetensors","modelscope_repo":"Comfy-Org/MoGe","target_dir":"models/geometry_estimation"},"pixal3d_int8":{"bytes":5584555824,"filename":"pixal3d_int8_convrot.safetensors","hf_path":"diffusion_models/pixal3d_int8_convrot.safetensors","hf_repo":"Comfy-Org/Pixal3D","hf_url":"https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors","license_note":"Pixal3D MIT; check upstream notices before product use.","modelscope_path":"diffusion_models/pixal3d_int8_convrot.safetensors","modelscope_repo":"Comfy-Org/Pixal3D","sha256":"4621eac3b715484f79303c7152af641fe0b2b14f4d0e3d394fd6922d00f955ec","target_dir":"models/diffusion_models"},"pixal3d_multiview_int8":{"filename":"pixal3d_multiview_int8_convrot.safetensors","hf_path":"diffusion_models/pixal3d_multiview_int8_convrot.safetensors","hf_repo":"Comfy-Org/Pixal3D","hf_url":"https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors","license_note":"Pixal3D MIT; check upstream notices before product use.","min_bytes":5000000000,"modelscope_path":"diffusion_models/pixal3d_multiview_int8_convrot.safetensors","modelscope_repo":"Comfy-Org/Pixal3D","target_dir":"models/diffusion_models"},"trellis2_int8":{"bytes":5253048192,"filename":"trellis_2_int8_convrot.safetensors","hf_path":"diffusion_models/trellis_2_int8_convrot.safetensors","hf_repo":"Comfy-Org/TRELLIS.2","hf_url":"https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors","license_note":"TRELLIS.2 MIT; check upstream notices before product use.","modelscope_path":"diffusion_models/trellis_2_int8_convrot.safetensors","modelscope_repo":"Comfy-Org/TRELLIS.2","sha256":"d01952ad137213f6a868f86b6b877026276f84af5eec23069217475a0bad3a31","target_dir":"models/diffusion_models"},"trellis2_shape_vae":{"filename":"trellis_2_shape_vae_bf16.safetensors","hf_path":"vae/trellis_2_shape_vae_bf16.safetensors","hf_repo":"Comfy-Org/Pixal3D","hf_url":"https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors","min_bytes":900000000,"modelscope_path":"vae/trellis_2_shape_vae_bf16.safetensors","modelscope_repo":"Comfy-Org/Pixal3D","target_dir":"models/vae"},"trellis2_texture_vae":{"bytes":948461364,"filename":"trellis_2_texture_vae_bf16.safetensors","hf_path":"vae/trellis_2_texture_vae_bf16.safetensors","hf_repo":"Comfy-Org/Pixal3D","hf_url":"https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors","modelscope_path":"vae/trellis_2_texture_vae_bf16.safetensors","modelscope_repo":"Comfy-Org/Pixal3D","sha256":"714e5ebf094a610e12a8e3b5175c18a62f37f6ea4218acb6073644456b73ab0e","target_dir":"models/vae"}},"profiles":{"all":{"description":"All models used by the packaged workflows. Large download; use only when disk and quota allow.","models":["pixal3d_multiview_int8","pixal3d_int8","trellis2_int8","trellis2_shape_vae","trellis2_texture_vae","dino_v3_naf","moge2_vitl","birefnet","hunyuan3d_2mv","hunyuan3d_21"],"workflows":["3d_pixal3d_multiview_separate_views.json","3d_pixal3d_multiview_separate_views_kaggle_t4.json","3d_pixal3d_trellis2_single_image.json","3d_pixal3d_trellis2_single_image_kaggle_t4.json","3d_hunyuan3d_multiview_geometry.json","3d_hunyuan3d_21_single_geometry.json"]},"hunyuan-multiview":{"description":"Hunyuan3D-2mv four-view geometry only; useful as a geometry comparison route before texture work.","models":["hunyuan3d_2mv"],"workflows":["3d_hunyuan3d_multiview_geometry.json"]},"hunyuan21-single":{"description":"Hunyuan3D 2.1 single-image geometry only.","models":["hunyuan3d_21"],"workflows":["3d_hunyuan3d_21_single_geometry.json"]},"pixal-multiview":{"description":"Pixal3D multi-view separate images to PBR GLB; recommended first route for consistent character views.","models":["pixal3d_multiview_int8","trellis2_shape_vae","trellis2_texture_vae","dino_v3_naf","birefnet"],"workflows":["3d_pixal3d_multiview_separate_views.json","3d_pixal3d_multiview_separate_views_kaggle_t4.json"]},"pixal-single":{"description":"Pixal3D / TRELLIS.2 single-image workflow. The official workflow expects both diffusion models because a switch selects the pipeline.","models":["pixal3d_int8","trellis2_int8","trellis2_shape_vae","trellis2_texture_vae","dino_v3_naf","moge2_vitl","birefnet"],"workflows":["3d_pixal3d_trellis2_single_image.json","3d_pixal3d_trellis2_single_image_kaggle_t4.json"]}},"version":"1.0.0"}
+{
+  "checked_at": "2026-12-04",
+  "custom_nodes": {
+    "comfyui-3d-pack": {
+      "dir": "ComfyUI-3D-Pack",
+      "node_classes": [
+        "[Comfy3D] Load MVAdapter IG2MV Pipeline",
+        "[Comfy3D] MVAdapter IG2MV",
+        "[Comfy3D] Load MVAdapter Texture Pipeline",
+        "[Comfy3D] MVAdapter Texture Projection"
+      ],
+      "repo": "https://github.com/MrForExample/ComfyUI-3D-Pack.git"
+    },
+    "comfyui-mvadapter": {
+      "dir": "ComfyUI-MVAdapter",
+      "node_classes": [
+        "LdmPipelineLoader",
+        "DiffusersMVModelMakeup",
+        "DiffusersMVSampler",
+        "ImagePreprocessor",
+        "BiRefNet"
+      ],
+      "repo": "https://github.com/huanngzh/ComfyUI-MVAdapter.git"
+    }
+  },
+  "models": {
+    "birefnet": {
+      "filename": "birefnet.safetensors",
+      "hf_path": "background_removal/birefnet.safetensors",
+      "hf_repo": "Comfy-Org/BiRefNet",
+      "hf_url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+      "min_bytes": 400000000,
+      "modelscope_path": "background_removal/birefnet.safetensors",
+      "modelscope_repo": "Comfy-Org/BiRefNet",
+      "target_dir": "models/background_removal"
+    },
+    "dino_v3_naf": {
+      "filename": "dino_v3_L_naf_fp32.safetensors",
+      "hf_path": "clip_vision/dino_v3_L_naf_fp32.safetensors",
+      "hf_repo": "Comfy-Org/Pixal3D",
+      "hf_url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors",
+      "min_bytes": 1000000000,
+      "modelscope_path": "clip_vision/dino_v3_L_naf_fp32.safetensors",
+      "modelscope_repo": "Comfy-Org/Pixal3D",
+      "target_dir": "models/clip_vision"
+    },
+    "hunyuan3d_21": {
+      "bytes": 7365943290,
+      "filename": "hunyuan_3d_v2.1.safetensors",
+      "hf_path": "hunyuan_3d_v2.1.safetensors",
+      "hf_repo": "Comfy-Org/hunyuan3D_2.1_repackaged",
+      "hf_url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors",
+      "license_note": "Tencent Hunyuan Community License; EU/UK/South Korea are excluded and high-MAU use needs separate authorization.",
+      "modelscope_path": "hunyuan_3d_v2.1.safetensors",
+      "modelscope_repo": "Comfy-Org/hunyuan3D_2.1_repackaged",
+      "target_dir": "models/checkpoints"
+    },
+    "hunyuan3d_2mv": {
+      "filename": "hunyuan3d-dit-v2-mv_fp16.safetensors",
+      "hf_path": "split_files/hunyuan3d-dit-v2-mv_fp16.safetensors",
+      "hf_repo": "Comfy-Org/hunyuan3D_2.0_repackaged",
+      "hf_url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.0_repackaged/resolve/main/split_files/hunyuan3d-dit-v2-mv_fp16.safetensors",
+      "license_note": "Tencent Hunyuan Community License; EU/UK/South Korea are excluded and high-MAU use needs separate authorization.",
+      "min_bytes": 4500000000,
+      "modelscope_path": "split_files/hunyuan3d-dit-v2-mv_fp16.safetensors",
+      "modelscope_repo": "Comfy-Org/hunyuan3D_2.0_repackaged",
+      "target_dir": "models/checkpoints"
+    },
+    "moge2_vitl": {
+      "filename": "moge_2_vitl_normal_fp16.safetensors",
+      "hf_path": "geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+      "hf_repo": "Comfy-Org/MoGe",
+      "hf_url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+      "min_bytes": 600000000,
+      "modelscope_path": "geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+      "modelscope_repo": "Comfy-Org/MoGe",
+      "target_dir": "models/geometry_estimation"
+    },
+    "mvadapter_i2mv": {
+      "filename": "mvadapter_i2mv_sdxl.safetensors",
+      "hf_path": "mvadapter_i2mv_sdxl.safetensors",
+      "hf_repo": "huanngzh/mv-adapter",
+      "hf_url": "https://huggingface.co/huanngzh/mv-adapter/resolve/main/mvadapter_i2mv_sdxl.safetensors",
+      "license_note": "MV-Adapter weights are downloaded by the custom node from Hugging Face; this entry only records the workflow reference.",
+      "min_bytes": 100000000,
+      "modelscope_path": "mvadapter_i2mv_sdxl.safetensors",
+      "modelscope_repo": "huanngzh/mv-adapter",
+      "target_dir": "models/mvadapter"
+    },
+    "pixal3d_int8": {
+      "bytes": 5584555824,
+      "filename": "pixal3d_int8_convrot.safetensors",
+      "hf_path": "diffusion_models/pixal3d_int8_convrot.safetensors",
+      "hf_repo": "Comfy-Org/Pixal3D",
+      "hf_url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors",
+      "license_note": "Pixal3D MIT; check upstream notices before product use.",
+      "modelscope_path": "diffusion_models/pixal3d_int8_convrot.safetensors",
+      "modelscope_repo": "Comfy-Org/Pixal3D",
+      "sha256": "4621eac3b715484f79303c7152af641fe0b2b14f4d0e3d394fd6922d00f955ec",
+      "target_dir": "models/diffusion_models"
+    },
+    "pixal3d_multiview_int8": {
+      "filename": "pixal3d_multiview_int8_convrot.safetensors",
+      "hf_path": "diffusion_models/pixal3d_multiview_int8_convrot.safetensors",
+      "hf_repo": "Comfy-Org/Pixal3D",
+      "hf_url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors",
+      "license_note": "Pixal3D MIT; check upstream notices before product use.",
+      "min_bytes": 5000000000,
+      "modelscope_path": "diffusion_models/pixal3d_multiview_int8_convrot.safetensors",
+      "modelscope_repo": "Comfy-Org/Pixal3D",
+      "target_dir": "models/diffusion_models"
+    },
+    "sdxl_base": {
+      "filename": "sd_xl_base_1.0.safetensors",
+      "hf_path": "sd_xl_base_1.0.safetensors",
+      "hf_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "hf_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors",
+      "license_note": "SDXL base model; check upstream license before product use.",
+      "min_bytes": 6800000000,
+      "modelscope_path": "sd_xl_base_1.0.safetensors",
+      "modelscope_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "target_dir": "models/checkpoints"
+    },
+    "sdxl_vae": {
+      "filename": "sdxl_vae.safetensors",
+      "hf_path": "sdxl_vae.safetensors",
+      "hf_repo": "stabilityai/sdxl-vae",
+      "hf_url": "https://huggingface.co/stabilityai/sdxl-vae/resolve/main/sdxl_vae.safetensors",
+      "min_bytes": 300000000,
+      "modelscope_path": "sdxl_vae.safetensors",
+      "modelscope_repo": "stabilityai/sdxl-vae",
+      "target_dir": "models/vae"
+    },
+    "trellis2_int8": {
+      "bytes": 5253048192,
+      "filename": "trellis_2_int8_convrot.safetensors",
+      "hf_path": "diffusion_models/trellis_2_int8_convrot.safetensors",
+      "hf_repo": "Comfy-Org/TRELLIS.2",
+      "hf_url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors",
+      "license_note": "TRELLIS.2 MIT; check upstream notices before product use.",
+      "modelscope_path": "diffusion_models/trellis_2_int8_convrot.safetensors",
+      "modelscope_repo": "Comfy-Org/TRELLIS.2",
+      "sha256": "d01952ad137213f6a868f86b6b877026276f84af5eec23069217475a0bad3a31",
+      "target_dir": "models/diffusion_models"
+    },
+    "trellis2_shape_vae": {
+      "filename": "trellis_2_shape_vae_bf16.safetensors",
+      "hf_path": "vae/trellis_2_shape_vae_bf16.safetensors",
+      "hf_repo": "Comfy-Org/Pixal3D",
+      "hf_url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors",
+      "min_bytes": 900000000,
+      "modelscope_path": "vae/trellis_2_shape_vae_bf16.safetensors",
+      "modelscope_repo": "Comfy-Org/Pixal3D",
+      "target_dir": "models/vae"
+    },
+    "trellis2_texture_vae": {
+      "bytes": 948461364,
+      "filename": "trellis_2_texture_vae_bf16.safetensors",
+      "hf_path": "vae/trellis_2_texture_vae_bf16.safetensors",
+      "hf_repo": "Comfy-Org/Pixal3D",
+      "hf_url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors",
+      "modelscope_path": "vae/trellis_2_texture_vae_bf16.safetensors",
+      "modelscope_repo": "Comfy-Org/Pixal3D",
+      "sha256": "714e5ebf094a610e12a8e3b5175c18a62f37f6ea4218acb6073644456b73ab0e",
+      "target_dir": "models/vae"
+    }
+  },
+  "profiles": {
+    "all": {
+      "custom_nodes": [
+        "comfyui-mvadapter",
+        "comfyui-3d-pack"
+      ],
+      "description": "All models used by the packaged workflows. Large download; use only when disk and quota allow.",
+      "models": [
+        "birefnet",
+        "dino_v3_naf",
+        "hunyuan3d_21",
+        "hunyuan3d_2mv",
+        "moge2_vitl",
+        "mvadapter_i2mv",
+        "pixal3d_int8",
+        "pixal3d_multiview_int8",
+        "sdxl_base",
+        "sdxl_vae",
+        "trellis2_int8",
+        "trellis2_shape_vae",
+        "trellis2_texture_vae"
+      ],
+      "workflows": [
+        "3d_pixal3d_multiview_separate_views.json",
+        "3d_pixal3d_multiview_separate_views_kaggle_t4.json",
+        "3d_pixal3d_trellis2_single_image.json",
+        "3d_pixal3d_trellis2_single_image_kaggle_t4.json",
+        "3d_hunyuan3d_multiview_geometry.json",
+        "3d_hunyuan3d_21_single_geometry.json",
+        "3d_effect_to_mv_draft.json",
+        "3d_white_mesh_mv_from_effect.json",
+        "3d_white_mesh_texture_from_effect.json"
+      ]
+    },
+    "effect-mv-draft": {
+      "custom_nodes": [
+        "comfyui-mvadapter"
+      ],
+      "description": "Effect image to six MV-Adapter draft views. Draft views feed mesh generation; final orthographic views are rendered from the mesh.",
+      "models": [
+        "sdxl_base",
+        "sdxl_vae",
+        "birefnet"
+      ],
+      "workflows": [
+        "3d_effect_to_mv_draft.json"
+      ]
+    },
+    "effect-to-3d": {
+      "custom_nodes": [
+        "comfyui-mvadapter",
+        "comfyui-3d-pack"
+      ],
+      "description": "Full v1.1 route: effect image draft views, Pixal3D multi-view mesh, white-mesh texture projection, and orthographic rendering from the final mesh.",
+      "models": [
+        "sdxl_base",
+        "sdxl_vae",
+        "birefnet",
+        "pixal3d_multiview_int8",
+        "trellis2_shape_vae",
+        "trellis2_texture_vae",
+        "dino_v3_naf"
+      ],
+      "workflows": [
+        "3d_effect_to_mv_draft.json",
+        "3d_pixal3d_multiview_separate_views.json",
+        "3d_pixal3d_multiview_separate_views_kaggle_t4.json",
+        "3d_white_mesh_mv_from_effect.json",
+        "3d_white_mesh_texture_from_effect.json"
+      ]
+    },
+    "hunyuan-multiview": {
+      "description": "Hunyuan3D-2mv four-view geometry only; useful as a geometry comparison route before texture work.",
+      "models": [
+        "hunyuan3d_2mv"
+      ],
+      "workflows": [
+        "3d_hunyuan3d_multiview_geometry.json"
+      ]
+    },
+    "hunyuan21-single": {
+      "description": "Hunyuan3D 2.1 single-image geometry only.",
+      "models": [
+        "hunyuan3d_21"
+      ],
+      "workflows": [
+        "3d_hunyuan3d_21_single_geometry.json"
+      ]
+    },
+    "pixal-multiview": {
+      "description": "Pixal3D multi-view separate images to PBR GLB; recommended first route for consistent character views.",
+      "models": [
+        "pixal3d_multiview_int8",
+        "trellis2_shape_vae",
+        "trellis2_texture_vae",
+        "dino_v3_naf",
+        "birefnet"
+      ],
+      "workflows": [
+        "3d_pixal3d_multiview_separate_views.json",
+        "3d_pixal3d_multiview_separate_views_kaggle_t4.json"
+      ]
+    },
+    "pixal-single": {
+      "description": "Pixal3D / TRELLIS.2 single-image workflow. The official workflow expects both diffusion models because a switch selects the pipeline.",
+      "models": [
+        "pixal3d_int8",
+        "trellis2_int8",
+        "trellis2_shape_vae",
+        "trellis2_texture_vae",
+        "dino_v3_naf",
+        "moge2_vitl",
+        "birefnet"
+      ],
+      "workflows": [
+        "3d_pixal3d_trellis2_single_image.json",
+        "3d_pixal3d_trellis2_single_image_kaggle_t4.json"
+      ]
+    },
+    "white-mesh-texture": {
+      "custom_nodes": [
+        "comfyui-3d-pack"
+      ],
+      "description": "White mesh plus effect image to mesh-conditioned multi-view grid, then MV-Adapter texture projection to a textured model.",
+      "models": [
+        "sdxl_base",
+        "sdxl_vae",
+        "birefnet"
+      ],
+      "workflows": [
+        "3d_white_mesh_mv_from_effect.json",
+        "3d_white_mesh_texture_from_effect.json"
+      ]
+    }
+  },
+  "version": "1.1.0"
+}

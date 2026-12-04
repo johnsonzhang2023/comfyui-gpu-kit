@@ -52,6 +52,7 @@ def ensure_comfy() -> None:
 
 def install_extension_and_models() -> None:
     run([sys.executable, str(EXT_DIR / "scripts/install_3d_extension.py"), "--comfy-dir", str(COMFY_DIR), "--profile", PROFILE])
+    run([sys.executable, str(EXT_DIR / "scripts/install_custom_nodes.py"), "--comfy-dir", str(COMFY_DIR), "--profile", PROFILE])
     run(
         [
             sys.executable,

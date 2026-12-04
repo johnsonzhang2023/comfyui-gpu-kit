@@ -33,7 +33,23 @@ REQUIRED_NODES = {
     ],
     "hunyuan-multiview": ["Hunyuan3Dv2ConditioningMultiView", "VAEDecodeHunyuan3D", "SaveGLB"],
     "hunyuan21-single": ["Hunyuan3Dv2Conditioning", "VAEDecodeHunyuan3D", "SaveGLB"],
+    "effect-mv-draft": [
+        "LdmPipelineLoader",
+        "DiffusersMVModelMakeup",
+        "DiffusersMVSampler",
+        "ImagePreprocessor",
+        "BiRefNet",
+    ],
+    "white-mesh-texture": [
+        "[Comfy3D] Load MVAdapter IG2MV Pipeline",
+        "[Comfy3D] MVAdapter IG2MV",
+        "[Comfy3D] Load MVAdapter Texture Pipeline",
+        "[Comfy3D] MVAdapter Texture Projection",
+    ],
 }
+REQUIRED_NODES["effect-to-3d"] = sorted(
+    set(REQUIRED_NODES["pixal-multiview"] + REQUIRED_NODES["effect-mv-draft"] + REQUIRED_NODES["white-mesh-texture"])
+)
 REQUIRED_NODES["all"] = sorted({node for nodes in REQUIRED_NODES.values() for node in nodes})
 
 
@@ -73,7 +89,7 @@ def version_tuple(version: str) -> tuple[int, ...]:
 
 
 def source_contains(comfy_dir: Path, needle: str) -> bool:
-    roots = [comfy_dir / "comfy", comfy_dir / "nodes.py", comfy_dir / "comfy_extras"]
+    roots = [comfy_dir / "comfy", comfy_dir / "nodes.py", comfy_dir / "comfy_extras", comfy_dir / "custom_nodes"]
     for root in roots:
         if root.is_file():
             if needle in root.read_text(encoding="utf-8", errors="ignore"):
@@ -139,11 +155,20 @@ def main() -> int:
     else:
         report.warn("ComfyUI version", "version file not found; node scan below is decisive")
 
+    custom_node_defs = manifest.get("custom_nodes") or {}
+    for node_id in profile.get("custom_nodes") or []:
+        spec = custom_node_defs.get(node_id) or {}
+        target = comfy_dir / "custom_nodes" / spec.get("dir", node_id)
+        if target.is_dir():
+            report.ok("Custom node pack", f"{node_id} ({target})")
+        else:
+            report.fail("Custom node pack", f"{node_id} not found at {target}; run scripts/install_custom_nodes.py")
+
     for node_name in REQUIRED_NODES.get(args.profile, []):
         if source_contains(comfy_dir, node_name):
             report.ok("Node class", node_name)
         else:
-            report.fail("Node class", f"{node_name} not found in ComfyUI source; update ComfyUI and restart")
+            report.fail("Node class", f"{node_name} not found in ComfyUI source; update ComfyUI/custom nodes and restart")
 
     manifest_filenames = {spec["filename"] for spec in manifest["models"].values()}
     for workflow_name in profile["workflows"]:
@@ -175,14 +200,23 @@ def main() -> int:
 
     if args.check_inputs:
         expected = ["input_3d_front.png"]
-        if "multiview" in args.profile:
+        if "multiview" in args.profile or args.profile == "effect-to-3d":
             expected += ["input_3d_left.png", "input_3d_back.png", "input_3d_right.png"]
+        if args.profile in {"effect-mv-draft", "white-mesh-texture", "effect-to-3d"}:
+            expected.append("input_effect.png")
         for name in expected:
             path = comfy_dir / "input" / name
             if path.is_file():
                 report.ok("Input image", name)
             else:
                 report.warn("Input image", f"{name} not in ComfyUI/input yet")
+        if args.profile in {"white-mesh-texture", "effect-to-3d"}:
+            mesh_candidates = [comfy_dir / "input" / f"white_mesh{suffix}" for suffix in [".glb", ".gltf", ".obj", ".fbx", ".stl", ".ply"]]
+            mesh = next((path for path in mesh_candidates if path.is_file()), None)
+            if mesh:
+                report.ok("White mesh", mesh.name)
+            else:
+                report.warn("White mesh", "white_mesh.* not in ComfyUI/input yet")
 
     try:
         import torch

@@ -35,6 +35,7 @@ python -m pip install -r /tmp/comfyui_3d_requirements.txt -i "$PIP_INDEX" --extr
 python -m pip install huggingface_hub modelscope -i "$PIP_INDEX" --extra-index-url "$PIP_EXTRA_INDEX"
 
 python "$EXT_DIR/scripts/install_3d_extension.py" --comfy-dir "$COMFY_DIR" --profile "$PROFILE"
+python "$EXT_DIR/scripts/install_custom_nodes.py" --comfy-dir "$COMFY_DIR" --profile "$PROFILE" --pip-index "$PIP_INDEX" --extra-index "$PIP_EXTRA_INDEX"
 python "$EXT_DIR/scripts/download_3d_models.py" --comfy-dir "$COMFY_DIR" --profile "$PROFILE" --source modelscope
 python "$EXT_DIR/scripts/preflight_3d.py" --comfy-dir "$COMFY_DIR" --profile "$PROFILE"
 
