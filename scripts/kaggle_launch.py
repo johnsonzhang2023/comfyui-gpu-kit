@@ -27,11 +27,16 @@ def ensure_comfy():
         run(["git", "clone", "--depth", "1", "https://github.com/comfyanonymous/ComfyUI.git", str(COMFY_DIR)])
     for d in ["models/checkpoints", "models/loras", "models/controlnet", "models/vae", "input", "output", "user/default/workflows"]:
         (COMFY_DIR/d).mkdir(parents=True, exist_ok=True)
+    marker=Path("/tmp/comfyui_deps_installed")
+    if marker.exists():
+        print("ComfyUI dependencies already installed; skipping pip install.", flush=True)
+        return
     req=(COMFY_DIR/"requirements.txt").read_text().splitlines()
     filtered=[line for line in req if not line.lower().startswith(("torch==", "torch>=", "torch<=", "torch~=", "torchvision", "torchaudio"))]
     Path("/tmp/comfyui_requirements_filtered.txt").write_text("\n".join(filtered)+"\n")
     run([sys.executable, "-m", "pip", "install", "-q", "-r", "/tmp/comfyui_requirements_filtered.txt"])
     run([sys.executable, "-m", "pip", "install", "-q", "torchsde"])
+    marker.write_text("ok")
 
 def ensure_checkpoint():
     target=COMFY_DIR/"models/checkpoints/sd_xl_base_1.0.safetensors"
@@ -90,17 +95,25 @@ def run_tunnel(cloudflared):
             print("Waiting 60 seconds before retrying the tunnel...", flush=True)
             time.sleep(60)
 
+def comfy_ok():
+    try:
+        urllib.request.urlopen(f"http://127.0.0.1:{PORT}", timeout=2)
+        return True
+    except Exception:
+        return False
+
 def main():
     ensure_kit()
     ensure_comfy()
     ensure_checkpoint()
     copy_workflows()
-    subprocess.Popen([sys.executable, "main.py", "--listen", "0.0.0.0", "--port", PORT], cwd=COMFY_DIR)
-    for _ in range(60):
-        try:
-            urllib.request.urlopen(f"http://127.0.0.1:{PORT}", timeout=2)
-            break
-        except Exception:
+    if comfy_ok():
+        print("ComfyUI already running; reusing it.", flush=True)
+    else:
+        subprocess.Popen([sys.executable, "main.py", "--listen", "0.0.0.0", "--port", PORT], cwd=COMFY_DIR)
+        for _ in range(60):
+            if comfy_ok():
+                break
             time.sleep(2)
     print(f"ComfyUI local URL: http://127.0.0.1:{PORT}", flush=True)
     threading.Thread(target=backup_outputs, daemon=True).start()
