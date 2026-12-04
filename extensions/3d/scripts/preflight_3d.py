@@ -89,15 +89,23 @@ def version_tuple(version: str) -> tuple[int, ...]:
 
 
 def source_contains(comfy_dir: Path, needle: str) -> bool:
+    candidates = [needle]
+    if needle.startswith("[Comfy3D] "):
+        # ComfyUI-3D-Pack registers display names dynamically from class names,
+        # e.g. Load_MVAdapter_IG2MV_Pipeline -> "[Comfy3D] Load MVAdapter IG2MV Pipeline".
+        class_name = needle.removeprefix("[Comfy3D] ").replace(" ", "_")
+        candidates.extend([class_name, f"class {class_name}"])
     roots = [comfy_dir / "comfy", comfy_dir / "nodes.py", comfy_dir / "comfy_extras", comfy_dir / "custom_nodes"]
     for root in roots:
         if root.is_file():
-            if needle in root.read_text(encoding="utf-8", errors="ignore"):
+            text = root.read_text(encoding="utf-8", errors="ignore")
+            if any(candidate in text for candidate in candidates):
                 return True
         elif root.is_dir():
             for path in root.rglob("*.py"):
                 try:
-                    if needle in path.read_text(encoding="utf-8", errors="ignore"):
+                    text = path.read_text(encoding="utf-8", errors="ignore")
+                    if any(candidate in text for candidate in candidates):
                         return True
                 except OSError:
                     continue
