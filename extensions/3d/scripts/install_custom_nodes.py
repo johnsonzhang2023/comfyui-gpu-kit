@@ -10,16 +10,78 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 EXT_DIR = Path(__file__).resolve().parents[1]
+# Optional upscaler dependencies in ComfyUI-3D-Pack. basicsr 1.4.2 fails to
+# build on Kaggle's Python 3.13 image, and the MV-Adapter texturing route does
+# not import it at node-load time.
+SKIP_REQUIREMENT_PACKAGES = {"basicsr", "realesrgan"}
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, cwd=cwd, check=True)
+
+
+def run_check(cmd: list[str], cwd: Path | None = None) -> bool:
+    print("+", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=cwd, check=False).returncode == 0
+
+
+def requirement_package_name(line: str) -> str:
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#") or stripped.startswith("-"):
+        return ""
+    name = re.split(r"[\s\[<>=!~;]", stripped, maxsplit=1)[0]
+    return name.lower().replace("_", "-")
+
+
+def filtered_requirements(requirements: Path) -> Path:
+    kept: list[str] = []
+    skipped: list[str] = []
+    for line in requirements.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if requirement_package_name(line) in SKIP_REQUIREMENT_PACKAGES:
+            skipped.append(line.strip())
+        else:
+            kept.append(line)
+    if not skipped:
+        return requirements
+    filtered = requirements.with_name(".muse_filtered_requirements.txt")
+    filtered.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    print(f"[WARN] Skipping optional requirements that fail on this Python image: {', '.join(skipped)}")
+    return filtered
+
+
+def install_requirements(requirements: Path, pip_index: str, extra_index: str) -> None:
+    filtered = filtered_requirements(requirements)
+    cmd = [sys.executable, "-m", "pip", "install", "-r", str(filtered)]
+    if pip_index:
+        cmd += ["-i", pip_index]
+    if extra_index:
+        cmd += ["--extra-index-url", extra_index]
+    if run_check(cmd):
+        return
+    print("[WARN] Bulk requirements install failed; retrying line by line so one optional package does not block the 3D nodes.")
+    failures: list[str] = []
+    for raw_line in filtered.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.split(" #", 1)[0].strip()
+        if not line or line.startswith("#"):
+            continue
+        line_cmd = [sys.executable, "-m", "pip", "install", line]
+        if pip_index:
+            line_cmd += ["-i", pip_index]
+        if extra_index:
+            line_cmd += ["--extra-index-url", extra_index]
+        if not run_check(line_cmd):
+            failures.append(line)
+    if failures:
+        print("[WARN] Some custom-node requirements failed; continuing so ComfyUI can report any missing node imports precisely:")
+        for failure in failures:
+            print(f"  - {failure}")
 
 
 def main() -> int:
@@ -54,12 +116,7 @@ def main() -> int:
             run(["git", "clone", "--depth", "1", spec["repo"], str(target)])
         requirements = target / "requirements.txt"
         if requirements.is_file() and not args.skip_requirements:
-            cmd = [sys.executable, "-m", "pip", "install", "-r", str(requirements)]
-            if args.pip_index:
-                cmd += ["-i", args.pip_index]
-            if args.extra_index:
-                cmd += ["--extra-index-url", args.extra_index]
-            run(cmd)
+            install_requirements(requirements, args.pip_index, args.extra_index)
     print("v1.1 custom nodes are ready. Restart ComfyUI before running the workflows.")
     return 0
 
