@@ -244,8 +244,8 @@
         "Node name for S&R": "ImagePreprocessor"
       },
       "widgets_values": [
-        768,
-        768
+        512,
+        512
       ]
     },
     {
@@ -385,8 +385,8 @@
         6,
         "same object as the reference image, consistent multi-view product render, clean background",
         "watermark, ugly, deformed, noisy, blurry, low contrast",
-        768,
-        768,
+        512,
+        512,
         50,
         3,
         21,
