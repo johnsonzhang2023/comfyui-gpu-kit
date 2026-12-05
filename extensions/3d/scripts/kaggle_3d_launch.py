@@ -86,23 +86,35 @@ def comfy_ok() -> bool:
         return False
 
 
+def backup_once() -> None:
+    targets = [
+        (COMFY_DIR / "output", OUTPUT_BACKUP_DIR),
+        (COMFY_DIR / "input", OUTPUT_BACKUP_DIR / "input_backup"),
+    ]
+    suffixes = {".glb", ".obj", ".stl", ".ply", ".png", ".jpg", ".jpeg", ".webp", ".json"}
+    now = time.time()
+    for src, dst_root in targets:
+        if not src.exists():
+            continue
+        for path in src.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in suffixes:
+                continue
+            stat = path.stat()
+            if now - stat.st_mtime < 2:
+                continue
+            dst = dst_root / path.relative_to(src)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists() or dst.stat().st_size != stat.st_size or abs(dst.stat().st_mtime - stat.st_mtime) > 1:
+                shutil.copy2(path, dst)
+
+
 def backup_outputs() -> None:
-    src = COMFY_DIR / "output"
     while True:
         try:
-            if src.exists():
-                for path in src.rglob("*"):
-                    if not path.is_file():
-                        continue
-                    if path.suffix.lower() not in {".glb", ".obj", ".stl", ".ply", ".png", ".jpg", ".jpeg", ".webp"}:
-                        continue
-                    dst = OUTPUT_BACKUP_DIR / path.relative_to(src)
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    if not dst.exists() or dst.stat().st_size != path.stat().st_size:
-                        shutil.copy2(path, dst)
+            backup_once()
         except Exception as exc:
             print(f"Output backup warning: {exc}", flush=True)
-        time.sleep(30)
+        time.sleep(10)
 
 
 def ensure_cloudflared() -> Path:
@@ -161,6 +173,11 @@ def main() -> int:
     print(f"3D outputs will also be copied to {OUTPUT_BACKUP_DIR}", flush=True)
     threading.Thread(target=backup_outputs, daemon=True).start()
     run_tunnel(ensure_cloudflared())
+    try:
+        backup_once()
+        print(f"Final backup copied to {OUTPUT_BACKUP_DIR}. Save this Notebook version to keep it.", flush=True)
+    except Exception as exc:
+        print(f"Final backup warning: {exc}", flush=True)
     return 0
 
 
